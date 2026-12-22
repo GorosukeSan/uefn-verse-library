@@ -29,7 +29,7 @@ Spectate (spectate_component, NextInput / PreviousInput / ExitInput = input_trig
 - `spectate_component.ExitInput : ?input_trigger_device = false` — Input trigger a spectator presses to ask to leave (ExitRequestedEvent). What happens then is up to the game
 
 ## Events
-- `spectate_component.ChangedEvent : listenable(tuple(agent, logic))` — (player, true = started / false = stopped)
+- `spectate_component.ChangedEvent : listenable(tuple(agent, logic))` — (player, true = started / false = stopped or left the game)
 - `spectate_component.ExitRequestedEvent : listenable(agent)`
 
 ## Tags

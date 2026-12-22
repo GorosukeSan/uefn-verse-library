@@ -33,15 +33,15 @@ gimmick_spin_bob_component<public> := class<final_super>(component):
         MaxValue := option{60.0}
     BobSeconds<public>:float = 2.0
 
-    # Pose relative to the parent at the start
-    var<private> Home:transform = transform{}
+    # Pose relative to the parent at the start. Unset before the start
+    var<private> Home:?transform = false
     var<private> StartSeconds:float = 0.0
     var<private> Active:logic = true
     var<private> Subscription:?cancelable = false
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
-        set Home = Entity.GetLocalTransform()
+        set Home = option{Entity.GetLocalTransform()}
         set StartSeconds = GetSimulationElapsedTime()
         set Subscription = option{TickEvents.PrePhysics.Subscribe(OnTick)}
 
@@ -53,16 +53,16 @@ gimmick_spin_bob_component<public> := class<final_super>(component):
     # Runs it (true) or stops it at its starting pose (false)
     SetActive<public>(Value:logic):void =
         set Active = Value
-        if (not Value?):
-            Entity.SetLocalTransform(Home)
+        if (not Value?, Start := Home?):
+            Entity.SetLocalTransform(Start)
 
     OnTick<private>(DeltaSeconds:float):void =
-        if (Active?):
+        if (Active?, Start := Home?):
             Elapsed := GetSimulationElapsedTime() - StartSeconds
             Spin := MakeRotationDegrees(vector3{Up := 1.0}, SpinDegreesPerSecond * Elapsed)
             Bob := BobHeightCm * Sin(2.0 * PiFloat * Elapsed / BobSeconds)
             Pose := transform:
-                Translation := Home.Translation + vector3{Up := Bob}
-                Rotation := Home.Rotation * Spin
-                Scale := Home.Scale
+                Translation := Start.Translation + vector3{Up := Bob}
+                Rotation := Start.Rotation * Spin
+                Scale := Start.Scale
             Entity.SetLocalTransform(Pose)

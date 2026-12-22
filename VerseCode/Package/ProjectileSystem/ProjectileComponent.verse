@@ -175,12 +175,20 @@ projectile_component<public> := class<final_super>(component):
         set SteerCmPerSecond = vector3{}
         PathSeconds := 0.1
         Path := transform:
-            Translation := Velocity * PathSeconds
+            Translation := ToParentOffset(Velocity * PathSeconds)
             Rotation := IdentityRotation()
             Scale := vector3{}
-        Keys := array{keyframed_movement_delta{Transform := Path, Duration := PathSeconds}}
+        Keys := array{keyframed_movement_delta{Transform := Path, Duration := PathSeconds, Easing := linear_easing_function{}}}
         Movement.SetKeyframes(Keys, oneshot_keyframed_movement_playback_mode{})
         Movement.Play()
+
+    # Keyframes are relative to the parent, so a world offset is turned into the parent's space
+    ToParentOffset<private>(WorldOffset:vector3)<transacts>:vector3 =
+        if (Parent := Entity.GetParent[]):
+            Here := Entity.GetGlobalTranslation()
+            Parent.ToLocalPosition(Here + WorldOffset) - Parent.ToLocalPosition(Here)
+        else:
+            WorldOffset
 
     CheckHits<private>(Flying:projectile_shot):void =
         Current := Entity.GetGlobalTransform()
@@ -198,13 +206,12 @@ projectile_component<public> := class<final_super>(component):
                 if (PopOnHit?):
                     Pop()
 
-    # Fails for itself, other projectiles, ignored things, the shooter and what it already hit
+    # Fails for its own parts, other projectiles and their parts, ignored things, the shooter and what it already hit
     CanHit<private>(Flying:projectile_shot, Other:entity)<decides><transacts>:void =
-        Other <> Entity
-        not Other.GetComponent[projectile_component]
+        not Other.FindNearestAncestorComponent[projectile_component]
         not Other.ContainsTag[projectile_ignored_tag]
         not AlreadyHit.Find[Other]
-        not Flying.Shooter? = Other.FindPossessingAgent[]
+        not Flying.Shooter? = Other.FindHitAgent[]
 
     End<private>()<suspends>:void =
         if (Movement := Entity.GetComponent[keyframed_movement_component]):
@@ -214,3 +221,7 @@ projectile_component<public> := class<final_super>(component):
             Child.SendActivated()
         Sleep(LingerSeconds)
         Entity.RemoveFromParent()
+
+# The agent whose character Other is, or is a part of. Fails for anything else
+(Other:entity).FindHitAgent<internal>()<decides><transacts>:agent =
+    Other.FindNearestAncestorComponent[possessable_component].Agent?

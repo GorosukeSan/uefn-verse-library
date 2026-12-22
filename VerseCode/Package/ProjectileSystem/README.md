@@ -37,7 +37,7 @@ To react to a hit:
 - `projectile_drag_component.SlowCmPerSecondSquared : float = 600.0` — Speed lost every second (cm per second)
 - `projectile_curve_component.TurnDegreesPerSecond : float = 45.0` — Degrees turned per second around the vertical axis. The sign chooses the side
 - `projectile_homing_component.Style : projectile_homing_style = projectile_homing_style.Pull` — How it follows the target
-- `projectile_homing_component.PullCmPerSecond : float = 750.0` — Sideways speed toward the target (cm per second). Used only when Style is Pull
+- `projectile_homing_component.PullCmPerSecond : float = 750.0` — Highest sideways speed toward the target (cm per second). Used only when Style is Pull
 - `projectile_homing_component.StopFacingCm : float = 500.0` — Closer than this it no longer turns, so it can be dodged (cm). Used only when Style is Face
 - `projectile_homing_component.SeekNearestPlayer : logic = true` — When on, a shot without a Target follows the nearest player other than the shooter
 - `projectile_damage_component.Amount : float = 20.0` — Damage of one hit

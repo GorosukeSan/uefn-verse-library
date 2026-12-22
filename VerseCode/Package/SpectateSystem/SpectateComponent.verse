@@ -41,7 +41,7 @@ spectate_component<public> := class<final_super>(component):
     ChangedEventInternal<private><final>:event(tuple(agent, logic)) = event(tuple(agent, logic)){}
     ExitRequestedEventInternal<private><final>:event(agent) = event(agent){}
 
-    # (player, true) when they start spectating, (player, false) when they stop
+    # (player, true) when they start spectating, (player, false) when they stop or leave the game
     ChangedEvent<public><final>:listenable(tuple(agent, logic)) = MakeProxyListenable(ChangedEventInternal)
     # A spectator pressed ExitInput. Nothing else happens on its own: call Stop to end it
     ExitRequestedEvent<public><final>:listenable(agent) = MakeProxyListenable(ExitRequestedEventInternal)
@@ -168,4 +168,7 @@ spectate_component<public> := class<final_super>(component):
 
     # A player who left has no camera or character to restore
     OnPlayerRemoved<private>(Player:player):void =
-        set Views = Views.RemoveKey(Player)
+        if (Views[Player]):
+            set Views = Views.RemoveKey(Player)
+            StateTags.Remove(Player)
+            ChangedEventInternal.Signal((Player, false))

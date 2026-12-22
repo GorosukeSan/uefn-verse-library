@@ -1,5 +1,6 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
 using { Library.ActivationSystem }
 using { Library.SceneGraphSystem }
 using { Package.ProjectileSystem.TooltipKit }
@@ -48,7 +49,12 @@ projectile_launcher_component<public> := class<final_super>(component):
             Muzzle := Entity.GetGlobalTransform()
             Spawned := Prefab{}
             Root.AddEntities(array{Spawned})
-            Spawned.SetGlobalTransform(Muzzle)
+            # The size stays the prefab's, whatever the scale of the launcher
+            Placed := transform:
+                Translation := Muzzle.Translation
+                Rotation := Muzzle.Rotation
+                Scale := Spawned.GetGlobalTransform().Scale
+            Spawned.SetGlobalTransform(Placed)
             if (Projectile := Spawned.GetComponent[projectile_component]):
                 Projectile.Launch(projectile_shot{SpeedCmPerSecond := SpeedCmPerSecond, Shooter := Shooter, Target := Target})
                 FiredEventInternal.Signal(Projectile)

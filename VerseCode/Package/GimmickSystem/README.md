@@ -63,6 +63,7 @@ gimmick_spin_bob_component: SetActive(Value)
 ```
 
 ## Requirements and caveats
+- A gimmick shows and hides every mesh below its entity too. Do not put one gimmick below another that disappears.
 - Do not put `Targets` of a switch or a lock below its own entity: the signal that presses it already reaches everything below it.
 - Keys are counted for the stage only. Nothing is saved.
 - ⚠ Unverified: whether a disabled mesh with `Collidable` off is always ignored by sweep queries. If a vanished platform still stops something, `SetGimmickPresence` is the one place to change.

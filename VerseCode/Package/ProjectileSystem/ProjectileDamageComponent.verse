@@ -32,6 +32,6 @@ projectile_damage_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 
     OnHit<private>(Other:entity):void =
-        if (Projectile := Entity.GetComponent[projectile_component], Shot := Projectile.FindShot[], Character := Other.FindFortCharacter[]):
+        if (Projectile := Entity.GetComponent[projectile_component], Shot := Projectile.FindShot[], Character := Other.FindHitAgent[].GetFortCharacter[]):
             Instigator:?game_action_instigator = if (Shooter := Shot.Shooter?) then option{Shooter.GetInstigator()} else false
             Character.Damage(damage_args{Instigator := Instigator, Amount := Amount})

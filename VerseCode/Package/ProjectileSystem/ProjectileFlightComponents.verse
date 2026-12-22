@@ -81,7 +81,7 @@ projectile_homing_component<public> := class<final_super>(component):
         Categories := array{ProjectileCategory}
     Style<public>:projectile_homing_style = projectile_homing_style.Pull
 
-    # Sideways speed toward the target (cm per second). Used only when Style is Pull
+    # Highest sideways speed toward the target (cm per second). Used only when Style is Pull
     @editable_number(float):
         ToolTip := ProjectileHomingPullCmPerSecondToolTip
         Categories := array{ProjectileCategory}
@@ -129,7 +129,10 @@ projectile_homing_component<public> := class<final_super>(component):
         then:
             case (Style):
                 projectile_homing_style.Pull =>
-                    Projectile.AddSteer(ToGoal.MakeUnitVector() * PullCmPerSecond)
+                    # Only the sideways part, so the forward speed stays as it is
+                    Forward := Entity.GetGlobalTransform().Rotation.GetForwardAxis()
+                    Pull := ToGoal.MakeUnitVector() * PullCmPerSecond
+                    Projectile.AddSteer(Pull - Forward * DotProduct(Pull, Forward))
                 projectile_homing_style.Face =>
                     if (ToGoal.Length() > StopFacingCm):
                         Projectile.FaceAlong(ToGoal)
