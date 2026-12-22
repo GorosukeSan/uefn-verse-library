@@ -1,0 +1,67 @@
+# From 0.2.0 to 0.3.0
+
+The Systems moved into `Library`, `Package` and `Impl`, and most Kits are gone: their components are now directly in their System.
+
+**Components that are already placed must be placed again.** UEFN identifies a component by its module path, and the paths changed. If a project already uses 0.2.0 and works, staying on the tag `v0.2.0` is a good choice.
+
+## In your code
+
+1. Put `Library.` or `Package.` in front of the System (table below).
+2. Remove the Kit: `using { PlayerSystem.ConditionKit }` becomes `using { Library.PlayerSystem }`.
+
+| 0.2.0 | 0.3.0 | Parts that became wiring |
+|---|---|---|
+| `AbilitySystem` | `Library.AbilitySystem` |  |
+| `ActivationSystem` | `Library.ActivationSystem` |  |
+| `CharacterSystem` | `Package.CharacterSystem` |  |
+| `CheckpointSystem` | `Package.CheckpointSystem` | `Impl/CheckpointSpawnWiring` |
+| `ConditionSystem` | `Library.ConditionSystem` |  |
+| `CountdownSystem` | `Package.CountdownSystem` |  |
+| `EnergySystem` | `Library.EnergySystem` |  |
+| `FNDeviceSystem` | `Package.FNDeviceSystem` | `Impl/ScheduleSequenceWiring` |
+| `GameSequenceSystem` | `Package.GameSequenceSystem` |  |
+| `GravitySystem` | `Package.GravitySystem` |  |
+| `GridSystem` | `Library.GridSystem` |  |
+| `HoverSystem` | `Package.HoverSystem` |  |
+| `InputSystem` | `Library.InputSystem` |  |
+| `InteractSystem` | `Package.InteractSystem` |  |
+| `ItemSystem` | `Library.ItemSystem` |  |
+| `JetpackSystem` | `Package.JetpackSystem` |  |
+| `LoadoutSystem` | `Package.LoadoutSystem` |  |
+| `MCPSystem` | `Package.MCPSystem` | `Impl/McpCharacterWiring`, `Impl/McpCountdownWiring`, `Impl/McpGameSequenceWiring`, `Impl/McpMoverWiring`, `Impl/McpPickupWiring`, `Impl/McpSpawnWiring` |
+| `ModeSystem` | `Package.ModeSystem` |  |
+| `MovementSystem` | `Library.MovementSystem` |  |
+| `MoverSystem` | `Package.MoverSystem` |  |
+| `PickupSystem` | `Package.PickupSystem` |  |
+| `PlayerSystem` | `Library.PlayerSystem` |  |
+| `SceneGraphSystem` | `Library.SceneGraphSystem` |  |
+| `ScheduleSystem` | `Package.ScheduleSystem` |  |
+| `SpawnSystem` | `Package.SpawnSystem` |  |
+| `SwingSystem` | `Package.SwingSystem` |  |
+| `VolumeSystem` | `Package.VolumeSystem` |  |
+| `WidgetSystem` | `Library.WidgetSystem` |  |
+
+`CharacterSystem.CameraExperimentalKit` keeps its name: `Package.CharacterSystem.CameraExperimentalKit`.
+
+## Pickups
+
+`pickup_component` no longer detects touching. Add `pickup_on_surface_component` (custom characters) or `pickup_on_volume_component` (Fortnite characters) to every pickup.
+
+## Renamed and removed
+
+| 0.2.0 | 0.3.0 |
+|---|---|
+| `AwaitClick`, `AwaitChoice`, `AwaitButtonChoice`, `AwaitButtonGroupChoice` (widget_view) | `BindAction`, then `AwaitAction` / `AwaitActionNamed` / `ActionEvent` |
+| `GetWaitingButtons`, `PressButton`, `InjectPointer`, `PointerFed` | `GetActions`, `PerformAction`, `SimulatePointer`, `SimulatedPointerEvent` |
+| `widget_press_result`, `widget_button_info` | `widget_action_result`, `widget_action_info` |
+| `player_widget_component.IsShown`, `SendToWidgetFor` | `IsActive`, `SendToWidgetsFor` |
+| `pickup_filter_component.CanPick` | `AllowsPickup` |
+| `character_motor_component`: `GetGroundEntity`, `GetClingSurface`, `GetSideStyleOverride`, `CanCling` | `FindGroundEntity`, `FindClingSurface`, `FindSideStyleOverride`, `IsClingGranted` |
+| `character_walk_component.GetViewOverride` | `FindViewOverride` |
+| `SetCrouching`, `SetHeightScale` | `PushCrouch(Scale)` (cancel it to stand up) |
+| `character_camera_component`: `SetCutToOtherCameras`, `SetOrbitAvoidWallsPaused` | `PushOtherCameraView()` |
+| `character_move_grant_component`: `GrantDash`, `GrantCling` | `GrantsDash`, `GrantsCling` (set them again on prefabs) |
+| `character_cell_action.Boost`, `character_cell_grant_component.RefillOnLanding` | `Dash`, `Refills` (set them again on prefabs) |
+| `character_cling_component`: `IsClinging`, `GetClingSurface`, `GetClingNormal` | ask `character_motor_component` |
+| `mcp_widget_control_tag` | removed: every screen can be used from MCP |
+| `McpWorldToMoveInput` | `character_walk_component.GetMoveInputToward` |

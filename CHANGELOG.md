@@ -1,6 +1,24 @@
 # Changelog
 
-Versions follow `vA.B.C` (A: breaking change, B: new feature that may require changes on your side, C: bug fix). During 0.x a B bump may also change default behavior; every such change is listed under "Migration notes" in the System's README.
+Versions follow `vA.B.C` (A: breaking change, B: new feature that may require changes on your side, C: bug fix). During 0.x a B bump may also change default behavior; see MIGRATION.md.
+
+## v0.3.0 — UEFN v43.00
+
+**Breaking: the library is now a foundation plus packages.** Folders and module paths changed; [MIGRATION.md](MIGRATION.md) has the table.
+
+- **Layout**: `VerseCode/Library` (foundation, 12 Systems), `VerseCode/Package` (23 features to pick from) and `VerseCode/Impl` (your game and the wiring). Packages no longer refer to each other: what connected two of them is now a small wiring folder in `Impl`.
+- Public components, events and functions are directly in their System. The Kits that are left are internal.
+- **New packages**
+  - `GimmickSystem`: crumbling platform, switch, keys and locks, spinning decoration.
+  - `ProjectileSystem`: projectiles with falling, drag, curve, homing and damage, and a launcher.
+  - `SightSystem`: which players are being aimed at.
+  - `SpectateSystem`: watching through placed cameras without being eliminated.
+  - `CollectionSystem`: things a player unlocks one by one.
+- **New in the foundation**: `SessionSystem` (is this an edit session, a playtest or the published island), math helpers, `entity_keep_children_component`, `SetMeshesEnabled`.
+- **CharacterSystem**: crouch, rope swing, wall slide, a perspective camera, and an up direction that can be turned (`PushUpDirection`). `GetInheritedVelocity` and `GetClingNormal` return world space.
+- **WidgetSystem**: buttons are named actions (`BindAction`, `AwaitAction`), `reticle_hud_component`, `hold_gauge_hud_component`, `hud_notice`.
+- **PickupSystem**: `pickup_hold_component`, `pickup_component.AvailableChangedEvent`. `pickup_component` no longer detects touching by itself.
+- **MCPSystem**: every screen can be used without an opt-in component.
 
 ## v0.2.0 (2026-11-09) — UEFN v43.00
 - **English only.** Every comment, editor tooltip, log message and README in the library is now in English (the repository used to be in Japanese). No identifiers or logic changed for this.

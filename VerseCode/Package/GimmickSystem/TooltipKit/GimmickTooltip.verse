@@ -1,0 +1,12 @@
+# Descriptions shown in the editor
+GimmickCategory<public><localizes>:message = "Gimmick"
+GimmickCrumbleDelaySecondsToolTip<public><localizes>:message = "Seconds from the activation until it vanishes"
+GimmickCrumbleRespawnSecondsToolTip<public><localizes>:message = "Seconds from vanishing until it comes back"
+GimmickSwitchTargetsToolTip<public><localizes>:message = "Entities that receive the signals (they and their descendants). Not this entity or its descendants"
+GimmickSwitchModeToolTip<public><localizes>:message = "How the switch goes back up"
+GimmickSwitchHoldSecondsToolTip<public><localizes>:message = "Seconds it stays pressed. Used only when Mode is Timed"
+GimmickLockKeysNeededToolTip<public><localizes>:message = "How many keys it takes to open"
+GimmickLockTargetsToolTip<public><localizes>:message = "Entities that receive the activation signal when it opens (optional). Not this entity or its descendants"
+GimmickSpinBobSpinDegreesPerSecondToolTip<public><localizes>:message = "Degrees turned per second. 0 does not turn"
+GimmickSpinBobBobHeightCmToolTip<public><localizes>:message = "How far it moves up and down from its place (cm). 0 does not bob"
+GimmickSpinBobBobSecondsToolTip<public><localizes>:message = "Seconds for one up-and-down cycle"
