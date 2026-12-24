@@ -17,6 +17,7 @@ pickup_on_surface_component<public> := class<final_super>(component):
             set Subscriptions = array:
                 Surface.ContactEvent.Subscribe(OnContact)
                 Pickup.AvailableChangedEvent.Subscribe(OnAvailableChanged)
+            OnAvailableChanged(logic{Pickup.IsAvailable[]})
         else:
             Print("[pickup_on_surface_component] pickup_component and character_surface_component are needed on the same entity")
 

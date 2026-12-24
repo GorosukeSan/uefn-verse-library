@@ -8,6 +8,7 @@ Features you pick one by one. Each needs only `Library`; none refers to another 
 | [CheckpointSystem](CheckpointSystem/README.md) | Platforms that remember who stands on them and who reached them last |
 | [CollectionSystem](CollectionSystem/README.md) | Things a player unlocks one by one and looks at later |
 | [CountdownSystem](CountdownSystem/README.md) | Countdowns with notifications |
+| [DaySkySystem](DaySkySystem/README.md) | The look of a sky as values, written to a Day Sequence Device |
 | [FNDeviceSystem](FNDeviceSystem/README.md) | Bridges to Creative devices (triggers, score, classes, end game, audio, cinematics) |
 | [GameSequenceSystem](GameSequenceSystem/README.md) | The flow of a game as nodes and transitions |
 | [GimmickSystem](GimmickSystem/README.md) | Crumbling platforms, switches, keys and locks, spinning decorations |

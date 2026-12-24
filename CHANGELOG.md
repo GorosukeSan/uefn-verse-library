@@ -2,6 +2,16 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature that may require changes on your side, C: bug fix). During 0.x a B bump may also change default behavior; see MIGRATION.md.
 
+## v0.4.0 — UEFN v44.10
+
+**Needs UEFN v44.10.** Stay on `v0.3.0` for v43.
+
+- **New package `DaySkySystem`**: the look of a sky as values (`day_sky_look`), written to a Day Sequence Device with `ShowLook`.
+- **CharacterSystem**: `character_camera_component` uses the public camera modifiers (attach, boom arm, collision push); the orbit modifier it used is no longer public. `LandedEvent` and `GetLastLandingSpeed` give the right speed when the last move ran into the floor (they could say 0).
+- **PickupSystem**: `pickup_effect_hud_component` and `pickup_effect_hud_style` are directly in the System, so a game can name them (**breaking**: a placed component has to be placed again).
+- `pickup_on_surface_component` starts in step with the pickup when the pickup begins hidden.
+- `reticle_hud_component` builds in UEFN (a type alias from a later file is not usable in a field).
+
 ## v0.3.0 — UEFN v43.00
 
 **Breaking: the library is now a foundation plus packages.** Folders and module paths changed; [MIGRATION.md](MIGRATION.md) has the table.

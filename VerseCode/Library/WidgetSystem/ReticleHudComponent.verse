@@ -50,8 +50,8 @@ reticle_hud_component<public> := class<final_super>(player_widget_component):
     LockedColor<public>:color = color{R := 0.3, G := 1.0, B := 0.9}
 
     # Opacity of the parts while the aim is on nothing / on something
-    IdleOpacity<private>:widget_opacity = 0.6
-    LockedOpacity<private>:widget_opacity = 1.0
+    IdleOpacity<private>:float = 0.6
+    LockedOpacity<private>:float = 1.0
 
     var<private> Parts:[agent][]color_block = map{}
     var<private> Locked:[agent]logic = map{}
@@ -63,7 +63,7 @@ reticle_hud_component<public> := class<final_super>(player_widget_component):
             if (Blocks := Parts[Agent]):
                 for (Block : Blocks):
                     Block.SetColor(if (Value?) then LockedColor else IdleColor)
-                    Block.SetOpacity(if (Value?) then LockedOpacity else IdleOpacity)
+                    Block.SetOpacity(ToOpacity(if (Value?) then LockedOpacity else IdleOpacity))
 
     CreateWidget<override>(View:widget_view):widget =
         Reach := GapPx + TickPx
@@ -86,7 +86,7 @@ reticle_hud_component<public> := class<final_super>(player_widget_component):
         MakeScreenCanvas(Layers, 0.5, 0.5)
 
     MakeBlock<private>(WidthPx:float, HeightPx:float):color_block =
-        color_block{DefaultColor := IdleColor, DefaultOpacity := IdleOpacity, DefaultDesiredSize := vector2{X := WidthPx, Y := HeightPx}}
+        color_block{DefaultColor := IdleColor, DefaultOpacity := ToOpacity(IdleOpacity), DefaultDesiredSize := vector2{X := WidthPx, Y := HeightPx}}
 
     ForgetWhenHidden<private>(View:widget_view)<suspends>:void =
         View.HiddenEvent.Await()

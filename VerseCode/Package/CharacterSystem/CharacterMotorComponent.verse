@@ -299,6 +299,8 @@ character_motor_component<public> := class<final_super>(component):
     var<private> FrameGravityMultiplier:float = 1.0
     # Downward speed at the last landing (cm/s)
     var<private> LastLandingSpeed:float = 0.0
+    # Downward speed with which this frame's move began (cm/s). Running into the floor takes the speed away before the landing is noticed
+    var<private> FallSpeed:float = 0.0
     var<private> Grounded:logic = false
     # The crouches in effect (PushCrouch: id, height scale) and the height factor they give
     var<private> CrouchHolds:[]tuple(int, float) = array{}
@@ -838,6 +840,7 @@ character_motor_component<public> := class<final_super>(component):
         PreMoveEventInternal.Signal(DeltaTime)
         set Velocity = ApplyLock(Velocity, 0.0)
         ApplyGravity(DeltaTime)
+        set FallSpeed = Max(-Velocity.Up, 0.0)
         MoveWithCollision(Velocity * DeltaTime)
         if (AxisLock <> character_axis_lock.None):
             Current := Entity.GetGlobalTransform()
@@ -1098,7 +1101,7 @@ character_motor_component<public> := class<final_super>(component):
             set GroundNormal = Hit.ContactNormal
             MoveBy(vector3{Up := -Max(Hit.SourceHitDistance - SkinCm, 0.0)})
             if (not WasGrounded?):
-                set LastLandingSpeed = Max(-Velocity.Up, 0.0)
+                set LastLandingSpeed = FallSpeed
                 set InheritedVelocity = vector3{}
             set Velocity = AlongGround(Velocity, Hit.ContactNormal)
         set Grounded = NowGrounded

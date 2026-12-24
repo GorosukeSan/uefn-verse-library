@@ -3,6 +3,7 @@ CharacterSystem<public> := module {}
 CheckpointSystem<public> := module {}
 CollectionSystem<public> := module {}
 CountdownSystem<public> := module {}
+DaySkySystem<public> := module {}
 FNDeviceSystem<public> := module {}
 GameSequenceSystem<public> := module {}
 GimmickSystem<public> := module {}

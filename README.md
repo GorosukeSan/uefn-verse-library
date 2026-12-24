@@ -1,8 +1,8 @@
 # UEFN Verse Library: Scene Graph building blocks
 
-Verse building blocks for UEFN (Fortnite Creative) Scene Graph (entity / component): a small foundation, and packages you pick one by one. Targets UEFN **v43.00** or later.
+Verse building blocks for UEFN (Fortnite Creative) Scene Graph (entity / component): a small foundation, and packages you pick one by one. Targets UEFN **v44.10** or later (use `v0.3.0` for v43).
 
-- Version: **0.3.0** ([CHANGELOG.md](CHANGELOG.md))
+- Version: **0.4.0** ([CHANGELOG.md](CHANGELOG.md))
 - Coming from 0.2.0? The folders and module paths changed: see [MIGRATION.md](MIGRATION.md).
 
 > This is an **unofficial** project. It is not affiliated with or endorsed by Epic Games (Verse, Unreal Engine, UEFN and Fortnite are the property of Epic Games).
@@ -28,6 +28,7 @@ VerseCode/
 | [CheckpointSystem](VerseCode/Package/CheckpointSystem/README.md) | Platforms that remember who stands on them and who reached them last |
 | [CollectionSystem](VerseCode/Package/CollectionSystem/README.md) | Things a player unlocks one by one and looks at later |
 | [CountdownSystem](VerseCode/Package/CountdownSystem/README.md) | Countdowns with notifications |
+| [DaySkySystem](VerseCode/Package/DaySkySystem/README.md) | The look of a sky as values, written to a Day Sequence Device |
 | [FNDeviceSystem](VerseCode/Package/FNDeviceSystem/README.md) | Bridges to Creative devices (triggers, score, classes, end game, audio, cinematics) |
 | [GameSequenceSystem](VerseCode/Package/GameSequenceSystem/README.md) | The flow of a game as nodes and transitions |
 | [GimmickSystem](VerseCode/Package/GimmickSystem/README.md) | Crumbling platforms, switches, keys and locks, spinning decorations |
