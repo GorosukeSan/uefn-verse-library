@@ -1,3 +1,11 @@
+# From 0.3.0 to 0.4.0
+
+**Needs UEFN v44.10.** On v43, stay on the tag `v0.3.0`.
+
+- `pickup_effect_hud_component` moved from `Package.PickupSystem.WidgetKit` to `Package.PickupSystem`. A placed one has to be placed again; copy its settings first. In code, `using { Package.PickupSystem }` is enough.
+- `character_camera_component` keeps its settings and does not need to be placed again. Look at the camera near walls once: the push away from collision is now done by the public modifier.
+- `LandedEvent` no longer reports 0 for a landing that ends inside the last move. A reaction that filtered those out can drop the filter.
+
 # From 0.2.0 to 0.3.0
 
 The Systems moved into `Library`, `Package` and `Impl`, and most Kits are gone: their components are now directly in their System.
