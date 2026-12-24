@@ -47,7 +47,7 @@ widget_sample_hud_updater<public> := class:
         else:
             LastEventText.SetText(WidgetSampleLastEventMessage("other scene_event"))
 
-    OnHidden<public>(Unused:tuple()):void =
+    OnHidden<public>():void =
         Print("[widget_sample] HUD removed (HiddenEvent)", ?Duration := 3.0)
 
 # Role: HUD sample (player_widget_component subclass; Mode = Hud). On the activate signal, shows everyone their name, the elapsed time and the last notification received, and passes the elapsed time to every view with SendToWidgets every second (no per-frame counting per view). Also shows notifications that arrive as player_events from the same player's other views

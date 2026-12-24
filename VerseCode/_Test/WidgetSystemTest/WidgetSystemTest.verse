@@ -37,7 +37,7 @@ test_widget_counter<public> := class:
     OnReceived<public>(SceneEvent:scene_event):void =
         set Received += 1
 
-    OnHidden<public>(Unused:tuple()):void =
+    OnHidden<public>():void =
         set Hidden += 1
 
     GetReceivedCount<public>()<transacts>:int = Received

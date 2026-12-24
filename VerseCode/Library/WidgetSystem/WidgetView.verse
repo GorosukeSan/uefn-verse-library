@@ -265,7 +265,7 @@ widget_action_binding<internal> := class<unique><internal>:
             View.Dispatch(Self, 0)
 
     # A Verse event fired (no payload)
-    OnFired<internal>(Unused:tuple()):void =
+    OnFired<internal>():void =
         View.Dispatch(Self, 0)
 
     # A Verse event that carries an int fired
