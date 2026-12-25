@@ -4,6 +4,7 @@ using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.SpectateSystem }
 using { _Test }
+using { Package.SpectateSystem.TagKit }
 
 # Role: verification of SpectateSystem. Makes the first player spectate through two empty cameras, cycles through them and ends it. The picture itself is checked by hand with real camera devices (see the README)
 # Test level: one entity with player_manager_component, and one entity with this component

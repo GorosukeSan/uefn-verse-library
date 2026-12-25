@@ -33,6 +33,8 @@ Spectate (spectate_component, NextInput / PreviousInput / ExitInput = input_trig
 - `spectate_component.ExitRequestedEvent : listenable(agent)`
 
 ## Tags
+
+To name `spectating_tag` in code, add `using { Package.SpectateSystem.TagKit }`.
 - `spectating_tag` (subclass of `player_state_tag`): on the player while they spectate.
 
 ## Public API

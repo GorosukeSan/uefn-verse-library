@@ -2,7 +2,7 @@
 
 Verse building blocks for UEFN (Fortnite Creative) Scene Graph (entity / component): a small foundation, and packages you pick one by one. Targets UEFN **v44.10** or later (use `v0.3.0` for v43).
 
-- Version: **0.6.0** ([CHANGELOG.md](CHANGELOG.md))
+- Version: **0.7.0** ([CHANGELOG.md](CHANGELOG.md))
 - Coming from 0.2.0? The folders and module paths changed: see [MIGRATION.md](MIGRATION.md).
 
 > This is an **unofficial** project. It is not affiliated with or endorsed by Epic Games (Verse, Unreal Engine, UEFN and Fortnite are the property of Epic Games).
@@ -55,7 +55,7 @@ The foundation (players, signals, conditions, widgets, input, abilities, items, 
 
 1. In your UEFN project, make the folder `Content/VerseCode` and copy into it: `VerseCodeModules.verse`, `Library/`, `Package/PackageModules.verse`, `Impl/ImplModules.verse`.
 2. Copy the packages you want into `Content/VerseCode/Package/`.
-3. If you use two packages that work together, copy their wiring from `Impl/<Name>System/WireKit/`, with that System's `<Name>SystemKits.verse`. [Impl/README.md](VerseCode/Impl/README.md) lists the files.
+3. If you use two packages that work together, copy their wiring from `Impl/<Name>System/WireKit/`, with that System's `<Name>WireKits.verse`. [Impl/README.md](VerseCode/Impl/README.md) lists the files.
 4. Build Verse, then attach the components to your entities. Each package's `README.md` shows where they go.
 
 To take everything, copy the whole `VerseCode/` folder. UEFN limits how many files a project may contain, so a large project should take only what it needs.

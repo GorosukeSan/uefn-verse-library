@@ -1,3 +1,20 @@
+# From 0.6.0 to 0.7.0
+
+These tags moved into the `TagKit` of their System. Where your code names one, add the `using`. A tag chosen in the editor (a tag field of a placed component) has to be chosen again. No component moved.
+
+| Tag | Add |
+|---|---|
+| `player_ready_tag` | `using { Library.InputSystem.TagKit }` |
+| `character_modified_tag`, `character_speed_modified_tag`, `character_jump_modified_tag`, `character_gravity_modified_tag`, `character_air_jumps_added_tag`, `character_dash_granted_tag`, `character_side_style_modified_tag`, `character_cling_granted_tag`, `custom_character_tag` | `using { Package.CharacterSystem.TagKit }` |
+| `on_checkpoint_tag` | `using { Package.CheckpointSystem.TagKit }` |
+| `hovering_tag` | `using { Package.HoverSystem.TagKit }` |
+| `jetpack_boosting_tag` | `using { Package.JetpackSystem.TagKit }` |
+| `pickup_effect_tag` | `using { Package.PickupSystem.TagKit }` |
+| `sighted_tag` | `using { Package.SightSystem.TagKit }` |
+| `spectating_tag` | `using { Package.SpectateSystem.TagKit }` |
+| `swinging_tag`, `swing_anchored_tag`, `swing_pendulum_tag` | `using { Package.SwingSystem.TagKit }` |
+| `in_volume_tag` | `using { Package.VolumeSystem.TagKit }` |
+
 # From 0.5.0 to 0.6.0
 
 The wiring moved. **A placed wiring component must be placed again**: UEFN identifies it by its module path. Copy its settings first. The same goes for `using`.

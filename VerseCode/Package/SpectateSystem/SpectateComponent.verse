@@ -6,9 +6,7 @@ using { Library.ActivationSystem }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.SpectateSystem.TooltipKit }
-
-# Attached to a player while they are spectating (see spectate_component)
-spectating_tag<public> := class(player_state_tag):
+using { Package.SpectateSystem.TagKit }
 
 # Role: lets players watch without being eliminated. While a player spectates, their character is hidden and held in place, and they watch through the cameras below this entity, one at a time
 #   The game decides who spectates. Fortnite's own elimination and spectator mode are not used, so its round does not end when everyone is out

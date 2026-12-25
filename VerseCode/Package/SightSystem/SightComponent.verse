@@ -6,9 +6,7 @@ using { Library.MovementSystem }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.SightSystem.TooltipKit }
-
-# Attached to a player while someone is aiming at them (see sight_component)
-sighted_tag<public> := class(player_state_tag):
+using { Package.SightSystem.TagKit }
 
 # Notice that someone started or stopped being aimed at
 # Direction: from the sight_component's entity upward (SendUp). Not consumed

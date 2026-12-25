@@ -2,6 +2,12 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature that may require changes on your side, C: bug fix). During 0.x a B bump may also change default behavior; see MIGRATION.md.
 
+## v0.7.0 — UEFN v44.10
+
+**Breaking** for code that names these tags; [MIGRATION.md](MIGRATION.md) has the table.
+
+- **Layout**: a tag that extends a tag of another System is in the `TagKit` of its own System. A tag a System defines anew stays directly in it. Names and behavior are unchanged.
+
 ## v0.6.0 — UEFN v44.10
 
 **Breaking** for the wiring; [MIGRATION.md](MIGRATION.md) has the table.

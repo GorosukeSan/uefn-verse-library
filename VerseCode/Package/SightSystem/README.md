@@ -29,6 +29,8 @@ With both sides empty, everyone looks at everyone else.
 - `sight_changed_event` (scene_event, SendUp): `Sight`, `Agent`, `Sighted`
 
 ## Tags
+
+To name `sighted_tag` in code, add `using { Package.SightSystem.TagKit }`.
 - `sighted_tag` (subclass of `player_state_tag`): on the player while they are aimed at. Other parts check `Agent.HasPlayerTag[sighted_tag]`.
 
 ## Public API

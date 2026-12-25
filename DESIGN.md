@@ -17,10 +17,12 @@
 - `<Name>System/`: one mechanism. Everything others may use, inherit or name is directly in this folder.
 - `<Name>System/<Name>Kit/`: internal. Either the connection to the Library System of that name (`WidgetKit`) or a piece of internal logic. Kits are one level deep, and are not `<public>`: you place their components in the editor, but code outside the System does not name them. One exception is `<public>`: `CameraExperimentalKit` of CharacterSystem. `TooltipKit` holds the descriptions shown in the editor.
 - `<Name>System/README.md`: how to use it.
+- Where a type goes: what a System defines anew sits directly in it. What extends a type of another System goes in a Kit named after what it is. For tags: a tag that extends only the engine's `tag` is directly in the System; one that extends a tag of another System, with its own subclasses, is in `TagKit` (`hovering_tag` extends `player_state_tag` of PlayerSystem, so it is in `HoverSystem/TagKit`).
+  `TagKit` is `<public>`, because other code names the tags.
 - `<Name>System/WireKit/` (in `Impl`): the components of that System that connect it to another package.
 - `...ExperimentalKit/`: the only place where `@experimental` APIs are used. An island that uses them cannot be published, so these folders can be deleted.
 - `Library/LibraryModules.verse`, `Package/PackageModules.verse` and `Impl/ImplModules.verse` make the Systems `<public>`. A new System adds a line there.
-- File names and System names are unique in the whole tree.
+- File names are unique in the whole tree. A System name is unique within its layer: `Impl/PickupSystem` holds the wiring of `Package/PickupSystem`.
 
 ## Rules for the code
 
