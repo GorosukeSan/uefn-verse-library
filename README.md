@@ -2,7 +2,7 @@
 
 Verse building blocks for UEFN (Fortnite Creative) Scene Graph (entity / component): a small foundation, and packages you pick one by one. Targets UEFN **v44.10** or later (use `v0.3.0` for v43).
 
-- Version: **0.5.0** ([CHANGELOG.md](CHANGELOG.md))
+- Version: **0.6.0** ([CHANGELOG.md](CHANGELOG.md))
 - Coming from 0.2.0? The folders and module paths changed: see [MIGRATION.md](MIGRATION.md).
 
 > This is an **unofficial** project. It is not affiliated with or endorsed by Epic Games (Verse, Unreal Engine, UEFN and Fortnite are the property of Epic Games).
@@ -55,7 +55,7 @@ The foundation (players, signals, conditions, widgets, input, abilities, items, 
 
 1. In your UEFN project, make the folder `Content/VerseCode` and copy into it: `VerseCodeModules.verse`, `Library/`, `Package/PackageModules.verse`, `Impl/ImplModules.verse`.
 2. Copy the packages you want into `Content/VerseCode/Package/`.
-3. If you use two packages that work together, copy their wiring folder from `Impl/`.
+3. If you use two packages that work together, copy their wiring from `Impl/<Name>System/WireKit/`, with that System's `<Name>SystemKits.verse`. [Impl/README.md](VerseCode/Impl/README.md) lists the files.
 4. Build Verse, then attach the components to your entities. Each package's `README.md` shows where they go.
 
 To take everything, copy the whole `VerseCode/` folder. UEFN limits how many files a project may contain, so a large project should take only what it needs.
@@ -67,7 +67,7 @@ using { Library.PlayerSystem }
 using { Package.CountdownSystem }
 ```
 
-Folders whose name ends in `ExperimentalKit` use `@experimental` APIs. An island that uses them cannot be published: delete them if you do not need them.
+Some folders still have a name ending in `ExperimentalKit`. On UEFN v44.10 the APIs they use are no longer `@experimental`; the names stay so that placed components stay valid.
 
 ## Status
 

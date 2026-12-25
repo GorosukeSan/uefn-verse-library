@@ -2,6 +2,13 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature that may require changes on your side, C: bug fix). During 0.x a B bump may also change default behavior; see MIGRATION.md.
 
+## v0.6.0 — UEFN v44.10
+
+**Breaking** for the wiring; [MIGRATION.md](MIGRATION.md) has the table.
+
+- **Layout**: only Systems sit directly under `Impl`. The wiring moved from `Impl/<A><B>Wiring` to `Impl/<Name>System/WireKit`, where `<Name>` is the package the component is named after. The components and their settings are unchanged.
+- The READMEs no longer call the camera API and `Character.Move` experimental: on v44.10 they are not.
+
 ## v0.5.0 — UEFN v44.10
 
 **Breaking** for code and settings of `character_camera_component`; [MIGRATION.md](MIGRATION.md) has the table.

@@ -29,4 +29,4 @@ Features you pick one by one. Each needs only `Library`; none refers to another 
 | [SwingSystem](SwingSystem/README.md) | Rope swing ability for Fortnite characters |
 | [VolumeSystem](VolumeSystem/README.md) | Players entering and leaving a volume |
 
-To remove a package, delete its folder and the wiring folders in `Impl/` that use it. The lines in `PackageModules.verse` can stay.
+To remove a package, delete its folder and the files in `Impl/*/WireKit/` that use it. The lines in `PackageModules.verse` can stay.

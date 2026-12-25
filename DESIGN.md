@@ -9,7 +9,7 @@
 | `Impl/` | Your game, and the wiring between packages | `Library`, `Package` |
 
 - **Packages never refer to each other.** That is what lets you take one and leave the rest, replace one, or delete one without touching the others.
-- When two packages must work together, a small component in `Impl/<A><B>Wiring/` connects them. Install it only when you use both.
+- When two packages must work together, a small component in `Impl/<Name>System/WireKit/` connects them, where `<Name>` is the package the component is named after (`pickup_on_surface_component` is in `Impl/PickupSystem/WireKit/`). Only Systems sit directly under `Impl`. Install a component only when you use both packages.
 - Before wiring in code, see whether a signal is enough: a part sends `activated_event` to its `Targets`, and the receiver does not know who sent it (ActivationSystem).
 
 ## Folders of a System
@@ -17,6 +17,7 @@
 - `<Name>System/`: one mechanism. Everything others may use, inherit or name is directly in this folder.
 - `<Name>System/<Name>Kit/`: internal. Either the connection to the Library System of that name (`WidgetKit`) or a piece of internal logic. Kits are one level deep, and are not `<public>`: you place their components in the editor, but code outside the System does not name them. One exception is `<public>`: `CameraExperimentalKit` of CharacterSystem. `TooltipKit` holds the descriptions shown in the editor.
 - `<Name>System/README.md`: how to use it.
+- `<Name>System/WireKit/` (in `Impl`): the components of that System that connect it to another package.
 - `...ExperimentalKit/`: the only place where `@experimental` APIs are used. An island that uses them cannot be published, so these folders can be deleted.
 - `Library/LibraryModules.verse`, `Package/PackageModules.verse` and `Impl/ImplModules.verse` make the Systems `<public>`. A new System adds a line there.
 - File names and System names are unique in the whole tree.

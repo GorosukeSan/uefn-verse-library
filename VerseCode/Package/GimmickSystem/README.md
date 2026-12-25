@@ -23,7 +23,7 @@ Stage (gimmick_key_ring_component)
 
 What activates a gimmick:
 - A Fortnite character: `interact_trigger_component` (InteractSystem) or `volume_activation_component` (VolumeSystem) with the gimmick in its `Targets`.
-- A custom character (CharacterSystem): add `character_surface_component` and `gimmick_on_surface_component` (`Impl/GimmickCharacterWiring`) to the gimmick's entity.
+- A custom character (CharacterSystem): add `character_surface_component` and `gimmick_on_surface_component` (`Impl/GimmickSystem/WireKit`) to the gimmick's entity.
 - Your code: `GimmickEntity.SendActivatedBy(Agent)`. Keys and locks need a signal that tells who triggered it.
 
 To restart a stage, call `StageEntity.ResetGimmicks()`: every gimmick below it returns to its initial state.

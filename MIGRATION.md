@@ -1,3 +1,17 @@
+# From 0.5.0 to 0.6.0
+
+The wiring moved. **A placed wiring component must be placed again**: UEFN identifies it by its module path. Copy its settings first. The same goes for `using`.
+
+| 0.5.0 | 0.6.0 |
+|---|---|
+| `Impl.CheckpointSpawnWiring` | `Impl.CheckpointSystem.WireKit` |
+| `Impl.GimmickCharacterWiring` | `Impl.GimmickSystem.WireKit` |
+| `Impl.McpCharacterWiring`, `Impl.McpCountdownWiring`, `Impl.McpGameSequenceWiring`, `Impl.McpMoverWiring`, `Impl.McpPickupWiring`, `Impl.McpSpawnWiring` | `Impl.MCPSystem.WireKit` |
+| `Impl.PickupCharacterWiring`, `Impl.PickupVolumeWiring` | `Impl.PickupSystem.WireKit` |
+| `Impl.ScheduleSequenceWiring` | `Impl.ScheduleSystem.WireKit` |
+
+- The six MCP toolsets are in one folder now. Keep `McpWireKitTooltip.verse` next to those you use.
+
 # From 0.4.0 to 0.5.0
 
 Nothing has to be placed again. Look at `character_camera_component`:
