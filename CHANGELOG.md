@@ -2,6 +2,16 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature that may require changes on your side, C: bug fix). During 0.x a B bump may also change default behavior; see MIGRATION.md.
 
+## v0.5.0 — UEFN v44.10
+
+**Breaking** for code and settings of `character_camera_component`; [MIGRATION.md](MIGRATION.md) has the table.
+
+- **CharacterSystem**: `character_camera_component` leaves the camera to the engine's modifiers. `OrbitAvoidWalls` uses the engine's camera collision instead of writing the distance from Verse every frame, and is the only wall setting left. `PushFixedView` and `PushFollowView` replace `PushViewOverride`. The camera is made after a round has started and removed when it ends.
+- `character_input_mapping_component` adds its mappings again at the start of every round.
+- **ActivationSystem**: `round_watcher.IsInRound` no longer succeeds between two rounds when the watcher was started there.
+- **PlayerSystem**: `player_manager_component` listens to the playspace again at the start of every round, and catches up with whoever joined or left meanwhile.
+- **WidgetSystem**: `hud_hide_component` hides the standard HUD again at the start of every round.
+
 ## v0.4.0 — UEFN v44.10
 
 **Needs UEFN v44.10.** Stay on `v0.3.0` for v43.

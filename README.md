@@ -2,7 +2,7 @@
 
 Verse building blocks for UEFN (Fortnite Creative) Scene Graph (entity / component): a small foundation, and packages you pick one by one. Targets UEFN **v44.10** or later (use `v0.3.0` for v43).
 
-- Version: **0.4.0** ([CHANGELOG.md](CHANGELOG.md))
+- Version: **0.5.0** ([CHANGELOG.md](CHANGELOG.md))
 - Coming from 0.2.0? The folders and module paths changed: see [MIGRATION.md](MIGRATION.md).
 
 > This is an **unofficial** project. It is not affiliated with or endorsed by Epic Games (Verse, Unreal Engine, UEFN and Fortnite are the property of Epic Games).

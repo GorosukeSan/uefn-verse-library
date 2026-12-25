@@ -1,3 +1,17 @@
+# From 0.4.0 to 0.5.0
+
+Nothing has to be placed again. Look at `character_camera_component`:
+
+| 0.4.0 | 0.5.0 |
+|---|---|
+| `OrbitCollision`, `OrbitCollisionRadiusCm`, `OrbitMinDistanceCm` | gone. Turn `OrbitAvoidWalls` on: it is the engine's camera collision now, which has no minimum distance |
+| `PushViewOverride(View)` | `PushFixedView(View)` |
+| calling `PushViewOverride` every frame to follow the body | `PushFollowView(Rotation, DistanceCm)` once |
+| `PushOtherCameraView()` | gone. Turn `CutToOtherCameras` on to cut instead of blending |
+
+- There is no camera before the first round starts. A view pushed then is not shown.
+- `round_watcher.IsInRound` can still fail for one frame when a new game starts with the number of the round that ended last. Wait a frame in your round start handler before you rely on it.
+
 # From 0.3.0 to 0.4.0
 
 **Needs UEFN v44.10.** On v43, stay on the tag `v0.3.0`.
@@ -67,7 +81,7 @@ The Systems moved into `Library`, `Package` and `Impl`, and most Kits are gone: 
 | `character_motor_component`: `GetGroundEntity`, `GetClingSurface`, `GetSideStyleOverride`, `CanCling` | `FindGroundEntity`, `FindClingSurface`, `FindSideStyleOverride`, `IsClingGranted` |
 | `character_walk_component.GetViewOverride` | `FindViewOverride` |
 | `SetCrouching`, `SetHeightScale` | `PushCrouch(Scale)` (cancel it to stand up) |
-| `character_camera_component`: `SetCutToOtherCameras`, `SetOrbitAvoidWallsPaused` | `PushOtherCameraView()` |
+| `character_camera_component`: `SetCutToOtherCameras`, `SetOrbitAvoidWallsPaused` | `PushOtherCameraView()` (gone again in 0.5.0) |
 | `character_move_grant_component`: `GrantDash`, `GrantCling` | `GrantsDash`, `GrantsCling` (set them again on prefabs) |
 | `character_cell_action.Boost`, `character_cell_grant_component.RefillOnLanding` | `Dash`, `Refills` (set them again on prefabs) |
 | `character_cling_component`: `IsClinging`, `GetClingSurface`, `GetClingNormal` | ask `character_motor_component` |
